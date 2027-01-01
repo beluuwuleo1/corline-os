@@ -25,11 +25,11 @@ Some upstream artwork has separate licensing terms. Corline must not redistribut
 
 ## Desktop and installer
 
-The target image contains KDE Plasma as the main desktop and Niri with Noctalia Shell as an alternative session. Users select **Plasma (Wayland)** or **Corline Niri** from the login screen. Calamares is the graphical installer already provided by the pinned build foundation.
+The target image contains KDE Plasma as the main desktop and Niri with Noctalia Shell as an alternative session. Users select **Plasma (Wayland)** or **Corline Niri** from the login screen. Calamares is the graphical installer already provided by the pinned build foundation. The amd64 ISO is configured for **Legacy BIOS (Syslinux/ISOLINUX)** and **UEFI (GRUB EFI)** boot, with CI checking that both El Torito boot entries are present before release. The installed system's bootloader installation still needs validation in both firmware modes.
 
 The implementation overlay lives in `build/corline/`: it adds signed package sources for Niri and Noctalia, installs the dual-desktop package set, and places Corline's Niri defaults into the new-user skeleton. See [DESKTOPS.md](build/corline/DESKTOPS.md).
 
-## Build pipeline
+## Website\n\nA responsive Corline-branded website is maintained in [`docs/`](docs/). The Pages workflow deploys it from GitHub Actions. Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** once in the repository settings if Pages has not already been enabled.\n\n## Build pipeline
 
 The workflow in `.github/workflows/corline-build.yml` builds the pinned source on GitHub-hosted Linux runners, runs the ISO boot test, creates a SHA-256 checksum, and publishes the ISO and build metadata as a GitHub prerelease. You can also start it manually from **Actions**.
 
