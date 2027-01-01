@@ -1,0 +1,13 @@
+# Corline OS — Noctalia Shell defaults.
+# Noctalia reads TOML files from ~/.config/noctalia/ and palette JSON from palettes/.
+[theme]
+mode = "dark"
+shell_mode = "dark"
+source = "custom"
+custom_palette = "Corline-Expressive"
+pure_black_dark = false
+terminal_colors = "standard"
+sync_color_scheme = true
+
+[bar.default]
+position = "top"
