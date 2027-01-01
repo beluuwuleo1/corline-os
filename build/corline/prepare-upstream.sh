@@ -12,6 +12,13 @@ INCLUDES="$UPSTREAM/build/live-build/config/includes.chroot"
 
 mkdir -p "$ARCHIVES" "$INCLUDES/usr/share/wayland-sessions" "$INCLUDES/etc/skel/.config/niri"
 
+# Explicitly configure both boot modes for the amd64 hybrid ISO:
+# ISOLINUX/Syslinux for legacy BIOS and GRUB EFI for UEFI.
+BINARY_CONFIG="$UPSTREAM/build/live-build/config/binary"
+touch "$BINARY_CONFIG"
+grep -q '^LB_BOOTLOADER_BIOS=' "$BINARY_CONFIG" || echo 'LB_BOOTLOADER_BIOS="syslinux"' >> "$BINARY_CONFIG"
+grep -q '^LB_BOOTLOADER_EFI=' "$BINARY_CONFIG" || echo 'LB_BOOTLOADER_EFI="grub-efi"' >> "$BINARY_CONFIG"
+
 # Trusted, repository-scoped signing keys. Never use trusted=yes.
 curl -fsSL https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/Debian_13/Release.key \
   | gpg --dearmor --yes -o "$ARCHIVES/corline-niri.key.chroot"
