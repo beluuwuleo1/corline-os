@@ -1,21 +1,25 @@
 # Corline OS
 
-**Corline OS** is an independent desktop-OS project focused on a calm, modern desktop experience, thoughtful motion, and a lightweight Debian base.
+**Corline OS** is an independent Debian-based desktop operating system built around a calm, expressive interface and a choice of desktop workflows.
 
-> **Status:** early bootstrap. No installable Corline OS image has been released yet. Do not install experimental images on a computer containing important data.
+> **Status:** early development. No installable Corline OS image has been verified and released yet. Treat development images as experimental.
 
-## Direction
+## The Corline experience
 
-- Create a distinct Corline identity, desktop presentation, website, and documentation.
-- Preserve the fluid motion and interaction quality that inspired the project while creating original Corline styling and artwork.
-- Target 64-bit PCs first, with practical performance and privacy-respecting defaults.
-- Publish real ISO images, SHA-256 checksums, and build metadata through GitHub Releases after automated build and boot checks.
+Corline applies a shared, dark-first **Material 3 Expressive-inspired** design language to its website and desktop sessions: semantic color roles, clear visual hierarchy, purposeful shape contrast, and motion that supports rather than distracts.
+
+- **KDE Plasma:** the primary desktop, with the Corline Expressive Plasma Global Theme and color scheme.
+- **Niri + Noctalia:** an alternative scrollable-tiling desktop with a matching custom Noctalia palette and Corline Niri defaults.
+- **Both included:** the standard image installs both desktop sessions. Choose **Plasma (Wayland)** or **Corline Niri** from the SDDM session menu at login. You do not need to reinstall to switch.
+- **Debian base:** target 64-bit PCs first, with privacy-respecting defaults and an open development process.
+
+See [the desktop architecture](build/corline/DESKTOPS.md) and the [Material 3 Expressive design system](docs/MATERIAL-3-EXPRESSIVE.md).
 
 ## Build foundation and attribution
 
-The initial build foundation uses the source of [SelvaraOS](https://github.com/selvara-os/selvara), pinned to [commit 18d1332a1a2e3e71a40fc293f13eb21349f1ab66](https://github.com/selvara-os/selvara/commit/18d1332a1a2e3e71a40fc293f13eb21349f1ab66). This repository is **not a GitHub fork**. The first CI pipeline builds that pinned source with separate Corline distribution branding while source-vendoring and design work are prepared.
+The initial build foundation uses the source of [SelvaraOS](https://github.com/selvara-os/selvara), pinned to [commit 18d1332a1a2e3e71a40fc293f13eb21349f1ab66](https://github.com/selvara-os/selvara/commit/18d1332a1a2e3e71a40fc293f13eb21349f1ab66). This repository is **not a GitHub fork**. The CI pipeline currently builds that pinned source with a separate Corline overlay; the upstream source is fetched during the build rather than fully vendored into this repository.
 
-SelvaraOS's README identifies its original code as **GNU GPL v3 or later**. Its license and third-party notices are retained in the build source. Corline will preserve applicable copyright, license, and third-party notices. SelvaraOS and its contributors are credited for upstream code; Corline branding and original additions will be identified separately.
+SelvaraOS's README identifies its original code as **GNU GPL v3 or later**. Its license and third-party notices are retained in the build source. Corline preserves applicable copyright, license, and third-party notices. SelvaraOS and its contributors are credited for upstream code; Corline branding and original additions are identified separately.
 
 - Upstream project: https://github.com/selvara-os/selvara
 - Upstream license: GPL-3.0-or-later
@@ -23,24 +27,16 @@ SelvaraOS's README identifies its original code as **GNU GPL v3 or later**. Its 
 
 Some upstream artwork has separate licensing terms. Corline must not redistribute artwork unless its license permits it; artwork will be audited and replaced with original Corline assets where needed.
 
-## Desktop and installer
+## Installer and firmware
 
-The target image contains KDE Plasma as the main desktop and Niri with Noctalia Shell as an alternative session. Users select **Plasma (Wayland)** or **Corline Niri** from the login screen. Calamares is the graphical installer already provided by the pinned build foundation. The amd64 ISO is configured for **Legacy BIOS (Syslinux/ISOLINUX)** and **UEFI (GRUB EFI)** boot, with CI checking that both El Torito boot entries are present before release. The installed system's bootloader installation still needs validation in both firmware modes.
+Calamares is the graphical installer. The amd64 ISO is configured for **Legacy BIOS (Syslinux/ISOLINUX)** and **UEFI (GRUB EFI)** boot. CI checks the hybrid ISO boot entries, runs the upstream boot test, and runs the Calamares installation test before publishing a development prerelease. The installed system's bootloader behavior on physical hardware still needs validation in both firmware modes.
 
-The implementation overlay lives in `build/corline/`: it adds signed package sources for Niri and Noctalia, installs the dual-desktop package set, and places Corline's Niri defaults into the new-user skeleton. See [DESKTOPS.md](build/corline/DESKTOPS.md).
+## Website
 
-## Website\n\nA responsive Corline-branded website is maintained in [`docs/`](docs/). The Pages workflow deploys it from GitHub Actions. Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** once in the repository settings if Pages has not already been enabled.\n\n## Build pipeline
+The responsive website is maintained in [`docs/`](docs/) and deployed by GitHub Actions. It shares the same Corline design roles and explains both desktop sessions.
 
-The workflow in `.github/workflows/corline-build.yml` builds the pinned source on GitHub-hosted Linux runners, runs the ISO boot test, creates a SHA-256 checksum, and publishes the ISO and build metadata as a GitHub prerelease. You can also start it manually from **Actions**.
+## Build pipeline
+
+The workflow in `.github/workflows/corline-build.yml` builds the pinned source on GitHub-hosted Linux runners, runs validation and VM tests, creates a SHA-256 checksum, and publishes the ISO and build metadata as a GitHub prerelease. You can also start it manually from **Actions**.
 
 The first successful image will be a development build, not a stable release.
-
-## Roadmap
-
-- [x] Create the independent Corline OS repository.
-- [x] Establish Corline distribution branding and an automated ISO release pipeline.
-- [ ] Audit upstream artwork and third-party licenses before vendoring assets.
-- [ ] Vendor the permitted upstream source into this repository as an independently maintained codebase.
-- [ ] Redesign the desktop shell and system apps with original Corline visual identity.
-- [ ] Create the Corline OS website, documentation, and download page.
-- [ ] Add install, upgrade, privacy, accessibility, and performance testing.
