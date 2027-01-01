@@ -52,6 +52,16 @@ jobs:
           make repo
           sudo make iso ARCH=amd64
 
+      - name: Verify hybrid BIOS and UEFI boot entries
+        working-directory: ${{ runner.temp }}/selvara-source
+        run: |
+          set -euo pipefail
+          mapfile -t images < <(find out/iso -maxdepth 1 -type f -name '*.iso' -print)
+          test "${#images[@]}" -eq 1
+          xorriso -indev "${images[0]}" -report_el_torito plain 2>&1 | tee "$RUNNER_TEMP/el-torito-report.txt"
+          grep -Eiq 'BIOS' "$RUNNER_TEMP/el-torito-report.txt"
+          grep -Eiq 'UEFI|EFI' "$RUNNER_TEMP/el-torito-report.txt"
+
       - name: Boot-test ISO
         working-directory: ${{ runner.temp }}/selvara-source
         run: make test-boot ARCH=amd64
