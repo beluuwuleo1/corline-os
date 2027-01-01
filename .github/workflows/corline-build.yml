@@ -35,6 +35,11 @@ jobs:
           echo "Upstream revision: $UPSTREAM_REVISION" > "$RUNNER_TEMP/upstream-build-info.txt"
           echo "Corline commit: $GITHUB_SHA" >> "$RUNNER_TEMP/upstream-build-info.txt"
 
+      - name: Apply Corline desktop and installer overlay
+        run: |
+          chmod +x build/corline/prepare-upstream.sh
+          build/corline/prepare-upstream.sh "$RUNNER_TEMP/selvara-source"
+
       - name: Apply Corline distribution identity
         run: |
           cp branding.env "$RUNNER_TEMP/selvara-source/branding.env"
