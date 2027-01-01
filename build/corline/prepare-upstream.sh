@@ -53,13 +53,12 @@ cat > "$ARCHIVES/corline-backports.list.chroot" <<'EOF'
 deb http://deb.debian.org/debian trixie-backports main
 EOF
 
-# Include both desktops and the runtime tools needed by the Niri session.
-# Calamares is already part of the upstream live image package list.
+# Install both desktop sessions together so users can switch sessions at SDDM.
+# KDE Plasma remains the primary session; Niri + Noctalia is the alternative.
 if ! grep -q '^# Corline dual-desktop layer' "$PACKAGES"; then
   cat >> "$PACKAGES" <<'EOF'
 
-# Corline dual-desktop layer: KDE Plasma remains the primary desktop;
-# Niri + Noctalia is an alternative Wayland session selected at login.
+# Corline dual-desktop layer: both sessions are installed in the same system.
 niri
 noctalia
 quickshell
@@ -75,16 +74,49 @@ playerctl
 grim
 slurp
 mako-notifier
+fonts-roboto
 EOF
   # marker keeps the operation idempotent
   sed -i '/^# Corline dual-desktop layer/i\# Corline dual-desktop layer' "$PACKAGES"
 fi
 
+# Niri + Noctalia defaults and matching custom Material-role palette.
+install -d "$INCLUDES/etc/skel/.config/niri"
+install -d "$INCLUDES/etc/skel/.config/noctalia/palettes"
 install -m 0644 "$ROOT/niri/config.kdl" "$INCLUDES/etc/skel/.config/niri/config.kdl"
+install -m 0644 "$ROOT/noctalia/config.toml" "$INCLUDES/etc/skel/.config/noctalia/config.toml"
+install -m 0644 "$ROOT/noctalia/palettes/Corline-Expressive.json" \
+  "$INCLUDES/etc/skel/.config/noctalia/palettes/Corline-Expressive.json"
 install -m 0644 "$ROOT/sessions/corline-niri.desktop" "$INCLUDES/usr/share/wayland-sessions/corline-niri.desktop"
+
+# KDE Plasma 6: install a selectable Global Theme and the shared color scheme.
+KDE_THEME="$INCLUDES/usr/share/plasma/look-and-feel/com.corline.expressive"
+install -d "$KDE_THEME/contents" "$INCLUDES/usr/share/color-schemes"
+install -m 0644 "$ROOT/kde/Corline-Expressive.colors" \
+  "$INCLUDES/usr/share/color-schemes/Corline-Expressive.colors"
+install -m 0644 "$ROOT/kde/look-and-feel/metadata.json" "$KDE_THEME/metadata.json"
+install -m 0644 "$ROOT/kde/look-and-feel/contents/defaults" "$KDE_THEME/contents/defaults"
+
+# Make Corline's appearance the default for new Plasma profiles while leaving
+# the theme selectable/changeable through Plasma System Settings.
+install -d "$INCLUDES/etc/skel/.config" "$INCLUDES/etc/xdg"
+cat > "$INCLUDES/etc/skel/.config/kdeglobals" <<'EOF'
+[KDE]
+LookAndFeelPackage=com.corline.expressive
+
+[General]
+ColorScheme=Corline-Expressive
+EOF
+cat > "$INCLUDES/etc/xdg/kdeglobals" <<'EOF'
+[KDE]
+LookAndFeelPackage=com.corline.expressive
+
+[General]
+ColorScheme=Corline-Expressive
+EOF
 
 # Make sure the installer remains present in the live environment.
 grep -qx 'calamares' "$PACKAGES"
 grep -qx '@DISTRO_ID@-installer' "$PACKAGES"
 
-echo "Corline desktop overlay applied."
+echo "Corline dual-desktop and Expressive theme overlay applied."
