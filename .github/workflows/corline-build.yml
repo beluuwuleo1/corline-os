@@ -1,0 +1,82 @@
+name: Corline OS ISO
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: corline-iso-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build, boot-test, and publish ISO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Check out Corline configuration
+        uses: actions/checkout@v4
+
+      - name: Install build and VM dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y podman qemu-system-x86 qemu-utils ovmf xorriso squashfs-tools debootstrap live-build rsync curl openssl python3
+
+      - name: Fetch pinned upstream build source
+        env:
+          UPSTREAM_REVISION: 18d1332a1a2e3e71a40fc293f13eb21349f1ab66
+        run: |
+          git clone https://github.com/selvara-os/selvara.git "$RUNNER_TEMP/selvara-source"
+          git -C "$RUNNER_TEMP/selvara-source" checkout --detach "$UPSTREAM_REVISION"
+          echo "Upstream revision: $UPSTREAM_REVISION" > "$RUNNER_TEMP/upstream-build-info.txt"
+          echo "Corline commit: $GITHUB_SHA" >> "$RUNNER_TEMP/upstream-build-info.txt"
+
+      - name: Apply Corline distribution identity
+        run: |
+          cp branding.env "$RUNNER_TEMP/selvara-source/branding.env"
+          echo "Corline OS development build" > "$RUNNER_TEMP/selvara-source/CORLINE-BUILD.txt"
+
+      - name: Build packages and ISO
+        working-directory: ${{ runner.temp }}/selvara-source
+        run: |
+          make container
+          make repo
+          sudo make iso ARCH=amd64
+
+      - name: Boot-test ISO
+        working-directory: ${{ runner.temp }}/selvara-source
+        run: make test-boot ARCH=amd64
+
+      - name: Prepare release files
+        working-directory: ${{ runner.temp }}/selvara-source
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          mapfile -t images < <(find out/iso -maxdepth 1 -type f -name '*.iso' -print)
+          if [ "${#images[@]}" -ne 1 ]; then
+            echo "Expected exactly one ISO in out/iso; found ${#images[@]}" >&2
+            find out/iso -maxdepth 2 -type f -print || true
+            exit 1
+          fi
+          cp "${images[0]}" release/CorlineOS-amd64.iso
+          sha256sum release/CorlineOS-amd64.iso > release/SHA256SUMS
+          cp "$RUNNER_TEMP/upstream-build-info.txt" release/BUILD-INFO.txt
+          printf 'Built at: %s\n' "$(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> release/BUILD-INFO.txt
+
+      - name: Publish ISO to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: dev-${{ github.sha }}
+          name: Corline OS Development ${{ github.sha }}
+          prerelease: true
+          generate_release_notes: true
+          files: |
+            ${{ runner.temp }}/selvara-source/release/CorlineOS-amd64.iso
+            ${{ runner.temp }}/selvara-source/release/SHA256SUMS
+            ${{ runner.temp }}/selvara-source/release/BUILD-INFO.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
