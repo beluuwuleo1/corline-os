@@ -1,0 +1,18 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Id": "com.corline.expressive",
+    "Name": "Corline Expressive",
+    "Description": "Corline's dark Material 3 Expressive-inspired Plasma experience",
+    "Authors": [
+      {
+        "Name": "Corline OS contributors"
+      }
+    ],
+    "License": "GPL-3.0-or-later",
+    "Version": "0.1.0",
+    "Website": "https://github.com/beluuwuleo1/corline-os"
+  },
+  "Keywords": "Corline;Material;Expressive;Dark;Workspace;",
+  "X-Plasma-APIVersion": "2"
+}
