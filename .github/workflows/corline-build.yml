@@ -25,6 +25,15 @@ jobs:
       - name: Check out Corline configuration
         uses: actions/checkout@v4
 
+      - name: Validate Corline theme assets
+        run: |
+          set -euo pipefail
+          bash -n build/corline/prepare-upstream.sh
+          python3 -m json.tool build/corline/noctalia/palettes/Corline-Expressive.json >/dev/null
+          python3 -m json.tool build/corline/kde/look-and-feel/metadata.json >/dev/null
+          grep -q 'custom_palette = "Corline-Expressive"' build/corline/noctalia/config.toml
+          grep -q 'ColorScheme=Corline-Expressive' build/corline/kde/look-and-feel/contents/defaults
+
       - name: Install build and VM dependencies
         run: |
           sudo apt-get update
