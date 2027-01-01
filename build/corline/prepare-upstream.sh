@@ -32,11 +32,25 @@ else
 fi
 
 # Trusted, repository-scoped signing keys. Never use trusted=yes.
-curl -fsSL https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/Debian_13/Release.key \
-  | gpg --dearmor --yes -o "$ARCHIVES/corline-niri.key.chroot"
+# These third-party endpoints occasionally return transient 5xx responses.
+# Download to files first so a failed HTTP request cannot feed an empty body to GPG.
+NIRI_RELEASE_KEY="$RUNNER_TEMP/corline-niri-Release.key"
+curl --fail --show-error --location \
+  --retry 6 --retry-all-errors --retry-delay 5 --retry-max-time 180 \
+  --connect-timeout 20 --max-time 120 \
+  https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/Debian_13/Release.key \
+  --output "$NIRI_RELEASE_KEY"
+test -s "$NIRI_RELEASE_KEY"
+gpg --batch --show-keys "$NIRI_RELEASE_KEY" >/dev/null
+gpg --batch --dearmor --yes --output "$ARCHIVES/corline-niri.key.chroot" "$NIRI_RELEASE_KEY"
+test -s "$ARCHIVES/corline-niri.key.chroot"
 
-curl -fsSL https://pkg.noctalia.dev/deb/nickh-archive-keyring.deb \
-  -o "$RUNNER_TEMP/noctalia-keyring.deb"
+curl --fail --show-error --location \
+  --retry 6 --retry-all-errors --retry-delay 5 --retry-max-time 180 \
+  --connect-timeout 20 --max-time 120 \
+  https://pkg.noctalia.dev/deb/nickh-archive-keyring.deb \
+  --output "$RUNNER_TEMP/noctalia-keyring.deb"
+test -s "$RUNNER_TEMP/noctalia-keyring.deb"
 mkdir -p "$RUNNER_TEMP/noctalia-keyring"
 dpkg-deb -x "$RUNNER_TEMP/noctalia-keyring.deb" "$RUNNER_TEMP/noctalia-keyring"
 NOCTALIA_KEY="$(find "$RUNNER_TEMP/noctalia-keyring/usr/share/keyrings" -type f \( -name '*.gpg' -o -name '*.asc' \) -print -quit)"
