@@ -23,6 +23,12 @@ SelvaraOS's README identifies its original code as **GNU GPL v3 or later**. Its 
 
 Some upstream artwork has separate licensing terms. Corline must not redistribute artwork unless its license permits it; artwork will be audited and replaced with original Corline assets where needed.
 
+## Desktop and installer
+
+The target image contains KDE Plasma as the main desktop and Niri with Noctalia Shell as an alternative session. Users select **Plasma (Wayland)** or **Corline Niri** from the login screen. Calamares is the graphical installer already provided by the pinned build foundation.
+
+The implementation overlay lives in `build/corline/`: it adds signed package sources for Niri and Noctalia, installs the dual-desktop package set, and places Corline's Niri defaults into the new-user skeleton. See [DESKTOPS.md](build/corline/DESKTOPS.md).
+
 ## Build pipeline
 
 The workflow in `.github/workflows/corline-build.yml` builds the pinned source on GitHub-hosted Linux runners, runs the ISO boot test, creates a SHA-256 checksum, and publishes the ISO and build metadata as a GitHub prerelease. You can also start it manually from **Actions**.
@@ -34,7 +40,7 @@ The first successful image will be a development build, not a stable release.
 - [x] Create the independent Corline OS repository.
 - [x] Establish Corline distribution branding and an automated ISO release pipeline.
 - [ ] Audit upstream artwork and third-party licenses before vendoring assets.
-- [ ] Bring the source into this repository as an independently maintained codebase.
+- [ ] Vendor the permitted upstream source into this repository as an independently maintained codebase.
 - [ ] Redesign the desktop shell and system apps with original Corline visual identity.
 - [ ] Create the Corline OS website, documentation, and download page.
 - [ ] Add install, upgrade, privacy, accessibility, and performance testing.

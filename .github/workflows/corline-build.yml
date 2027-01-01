@@ -56,6 +56,10 @@ jobs:
         working-directory: ${{ runner.temp }}/selvara-source
         run: make test-boot ARCH=amd64
 
+      - name: Test Calamares installation
+        working-directory: ${{ runner.temp }}/selvara-source
+        run: make test-install
+
       - name: Prepare release files
         working-directory: ${{ runner.temp }}/selvara-source
         run: |
