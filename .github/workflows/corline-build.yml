@@ -3,6 +3,10 @@ name: Corline OS ISO
 on:
   push:
     branches: [main]
+    paths:
+      - "branding.env"
+      - "build/corline/**"
+      - ".github/workflows/corline-build.yml"
   workflow_dispatch:
 
 permissions:
