@@ -1,30 +1,211 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b14">
-<meta name="description" content="Corline OS — a thoughtfully designed Debian-based desktop operating system.">
-<title>Corline OS — A calmer kind of computing</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111318">
+<meta name="description" content="Corline OS — a dark-first Debian desktop with KDE Plasma and Niri + Noctalia, shaped by Material 3 Expressive.">
+<title>Corline OS — Make room for your flow</title>
 <style>
-:root{color-scheme:dark;--bg:#080b14;--panel:#101626;--line:#202b40;--muted:#98a6bd;--text:#f4f7ff;--a:#9c8cff;--b:#63d9ce}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 5%,#28204d 0,transparent 38%),radial-gradient(ellipse at 10% 35%,#10343b55 0,transparent 36%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.02em}.mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(140deg,var(--a),var(--b));display:grid;place-items:center;color:#080b14;font-weight:900}.navlinks{display:flex;gap:26px;color:var(--muted);font-size:14px}.navlinks a:hover,.mutedlink:hover{color:white}.hero{padding:100px 0 88px;display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:center}.eyebrow{color:var(--b);text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:750}.hero h1{font-size:clamp(48px,7vw,82px);line-height:.99;letter-spacing:-.065em;margin:20px 0}.gradient{background:linear-gradient(100deg,#fff 15%,#b8adff 55%,#72e4d7);background-clip:text;color:transparent}.lead{font-size:18px;color:var(--muted);max-width:560px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{padding:13px 19px;border-radius:13px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);transition:.2s}.btn.primary{background:linear-gradient(110deg,#b0a2ff,#74e1d5);color:#090d17;border:0}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.note{color:#8290a8;font-size:12px;margin-top:16px}.visual{min-height:370px;border:1px solid #ffffff1c;border-radius:28px;background:linear-gradient(145deg,#1b2340dd,#101827ee);padding:18px;box-shadow:0 35px 100px #0008;transform:rotate(1deg)}.windowbar{display:flex;gap:7px;padding:4px 4px 16px}.dot{width:8px;height:8px;border-radius:50%;background:#6e7891}.desktop{height:285px;border-radius:18px;background:radial-gradient(ellipse at 68% 30%,#5e54a4 0,transparent 32%),radial-gradient(ellipse at 25% 70%,#176d75 0,transparent 40%),linear-gradient(140deg,#151a30,#080d19);position:relative;overflow:hidden;padding:22px}.desktop:before{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff30;border-radius:50%;right:18px;top:28px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff05}.widget{position:absolute;left:22px;bottom:22px;background:#111827b8;border:1px solid #ffffff20;backdrop-filter:blur(18px);border-radius:15px;padding:14px 17px;width:150px}.widget small{color:#aebbd0}.widget strong{display:block;font-size:23px}.dock{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:8px 12px;border-radius:14px;background:#0b1020bb;border:1px solid #ffffff25}.app{width:25px;height:25px;border-radius:8px;background:linear-gradient(140deg,#9b8bff,#4ecfc4)}.app:nth-child(2){background:linear-gradient(140deg,#f0ad78,#d56c8b)}.app:nth-child(3){background:linear-gradient(140deg,#78b9f0,#7163d6)}.app:nth-child(4){background:linear-gradient(140deg,#82d6a7,#258b9c)}.section{padding:70px 0}.section h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;margin:10px 0}.sub{color:var(--muted);max-width:620px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}.card{padding:24px;border:1px solid var(--line);background:linear-gradient(145deg,#121a2b,#0c1220);border-radius:19px}.icon{width:38px;height:38px;border-radius:12px;background:#a99aff20;color:#c5baff;display:grid;place-items:center;font-size:19px}.card h3{margin:18px 0 6px}.card p{color:var(--muted);font-size:14px;margin:0}.download{margin:32px 0 80px;padding:34px;border:1px solid #ffffff20;border-radius:24px;background:linear-gradient(110deg,#171c35,#10272d)}.downloadrow{display:flex;justify-content:space-between;gap:24px;align-items:center}.pill{font-size:12px;color:var(--b);border:1px solid #63d9ce55;border-radius:30px;padding:5px 10px}.footer{padding:28px 0 40px;border-top:1px solid #ffffff12;color:#7f8ba1;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:800px){.hero{grid-template-columns:1fr;padding:70px 0 55px;gap:35px}.visual{min-height:320px}.desktop{height:245px}.grid{grid-template-columns:1fr}.navlinks{gap:13px}.navlinks a:nth-child(2){display:none}.downloadrow{align-items:flex-start;flex-direction:column}}@media(max-width:460px){.navlinks{font-size:12px;gap:10px}.wrap{width:min(100% - 28px,1120px)}.hero h1{font-size:52px}}
+:root{
+  color-scheme:dark;
+  --md-sys-color-primary:#bec6ff;
+  --md-sys-color-on-primary:#202a60;
+  --md-sys-color-secondary:#b9c8e8;
+  --md-sys-color-tertiary:#eab8d4;
+  --md-sys-color-error:#ffb4ab;
+  --md-sys-color-surface:#111318;
+  --md-sys-color-surface-container-low:#191c23;
+  --md-sys-color-surface-container:#1d2028;
+  --md-sys-color-surface-container-high:#282c36;
+  --md-sys-color-on-surface:#e3e2e9;
+  --md-sys-color-on-surface-variant:#c4c5d3;
+  --md-sys-color-outline:#454653;
+  --ease-expressive:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);font:16px/1.55 Roboto,"Segoe UI",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button,a{-webkit-tap-highlight-color:transparent}
+a:focus-visible{outline:3px solid var(--md-sys-color-primary);outline-offset:4px}
+.wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+.topbar{position:sticky;top:0;z-index:10;background:#111318ed;border-bottom:1px solid #45465366;backdrop-filter:blur(18px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.035em;font-size:20px}
+.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:16px 16px 16px 4px;background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);font-size:23px;font-weight:900}
+.brand-dot{color:var(--md-sys-color-tertiary)}
+.navlinks{display:flex;align-items:center;gap:30px;color:var(--md-sys-color-on-surface-variant);font-size:14px}
+.navlinks a{transition:color .2s}
+.navlinks a:hover{color:var(--md-sys-color-primary)}
+.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--shape,16px);font-weight:700;font-size:14px;transition:transform .24s var(--ease-expressive),background .2s,color .2s,border-color .2s}
+.nav-cta,.button.primary{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
+.button.secondary{border:1px solid var(--md-sys-color-outline);background:var(--md-sys-color-surface-container);color:var(--md-sys-color-on-surface)}
+.nav-cta:hover,.button:hover{transform:translateY(-2px)}
+.button.secondary:hover{border-color:var(--md-sys-color-primary);background:var(--md-sys-color-surface-container-high)}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center;padding:88px 0 94px;min-height:650px}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--md-sys-color-secondary);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.kicker:before{content:"";width:24px;height:2px;background:var(--md-sys-color-tertiary);border-radius:99px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(54px,7.4vw,92px);line-height:.98;letter-spacing:-.075em;font-weight:800;margin:24px 0}
+h1 em{font-style:normal;color:var(--md-sys-color-primary)}
+.hero-copy{font-size:19px;line-height:1.6;color:var(--md-sys-color-on-surface-variant);max-width:540px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.status{display:flex;align-items:center;gap:10px;margin-top:24px;color:var(--md-sys-color-on-surface-variant);font-size:13px}
+.status-dot{width:9px;height:9px;border-radius:50%;background:#a8d5b5;box-shadow:0 0 0 5px #a8d5b51a}
+.hero-art{position:relative;min-height:450px;display:grid;place-items:center}
+.orbit{position:absolute;width:360px;height:360px;border:1px solid #bec6ff30;border-radius:50%;transform:rotate(-22deg)}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #eab8d425;border-radius:50%;inset:28px -22px;transform:rotate(44deg)}
+.orbit:after{inset:72px -52px;transform:rotate(-30deg);border-color:#b9c8e82b}
+.preview{position:relative;z-index:1;width:min(100%,480px);padding:13px;border:1px solid #454653;background:#1a1d26;border-radius:32px;box-shadow:0 34px 90px #0008;transform:rotate(1.5deg)}
+.preview-top{height:32px;display:flex;align-items:center;gap:7px;padding:0 10px;color:#aeb0bd;font-size:10px;letter-spacing:.14em}
+.preview-top i{width:7px;height:7px;background:#5a5e6b;border-radius:50%}
+.screen{position:relative;min-height:330px;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 78% 23%,#525d9a 0,transparent 30%),radial-gradient(ellipse at 18% 80%,#315e69 0,transparent 38%),linear-gradient(145deg,#202535,#111318);padding:24px}
+.screen-label{font-size:10px;letter-spacing:.2em;font-weight:800;color:#dce0ff}
+.time{font-size:52px;font-weight:800;letter-spacing:-.07em;margin-top:38px}
+.date{font-size:12px;color:#c4c5d3}
+.mini-card{position:absolute;left:22px;bottom:64px;width:170px;padding:15px;border-radius:20px 20px 20px 6px;background:#252b3bcc;border:1px solid #bec6ff55;backdrop-filter:blur(16px)}
+.mini-card small{display:block;color:#c4c5d3;font-size:10px;letter-spacing:.1em}
+.mini-card strong{display:block;font-size:18px;margin:4px 0}
+.mini-dock{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:9px;padding:9px 13px;border-radius:20px;background:#111318e8;border:1px solid #ffffff25}
+.mini-dock i{width:25px;height:25px;border-radius:9px;background:var(--md-sys-color-primary)}
+.mini-dock i:nth-child(2){background:var(--md-sys-color-tertiary);border-radius:50% 50% 9px 9px}
+.mini-dock i:nth-child(3){background:var(--md-sys-color-secondary);border-radius:6px}
+.mini-dock i:nth-child(4){background:#a8d5b5;border-radius:50%}
+.float-chip{position:absolute;z-index:2;right:-5px;top:46px;padding:11px 16px;background:var(--md-sys-color-tertiary);color:#45263c;border-radius:16px 16px 4px 16px;font-size:12px;font-weight:800;transform:rotate(5deg)}
+.section{padding:82px 0}
+.section-head{max-width:720px}
+.section h2{font-size:clamp(34px,4.5vw,54px);line-height:1.05;letter-spacing:-.055em;font-weight:800;margin:17px 0}
+.section-intro{max-width:650px;color:var(--md-sys-color-on-surface-variant);font-size:17px}
+.desktop-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:38px}
+.desktop-card{position:relative;overflow:hidden;min-height:300px;padding:30px;border-radius:28px;background:var(--md-sys-color-surface-container);border:1px solid #454653;transition:transform .25s var(--ease-expressive),border-color .2s}
+.desktop-card:hover{transform:translateY(-5px);border-color:var(--md-sys-color-primary)}
+.desktop-card:nth-child(2){border-radius:28px 28px 8px 28px;background:linear-gradient(145deg,#252b3a,#1d2028)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.card-symbol{display:grid;place-items:center;width:54px;height:54px;border-radius:20px 20px 20px 6px;background:#bec6ff22;color:var(--md-sys-color-primary);font-size:25px}
+.tag{padding:6px 11px;border-radius:99px;background:#bec6ff1c;color:var(--md-sys-color-primary);font-size:11px;font-weight:800;letter-spacing:.06em}
+.desktop-card h3{font-size:27px;letter-spacing:-.04em;margin:24px 0 8px}
+.desktop-card p{max-width:460px;color:var(--md-sys-color-on-surface-variant);margin-bottom:22px}
+.card-link{display:inline-flex;align-items:center;gap:8px;color:var(--md-sys-color-primary);font-size:14px;font-weight:800}
+.install-panel{margin-top:22px;padding:30px;border-radius:32px;background:var(--md-sys-color-surface-container-low);border:1px solid #454653;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.install-panel h3{font-size:23px;letter-spacing:-.03em;margin-bottom:8px}
+.install-panel p{margin:0;color:var(--md-sys-color-on-surface-variant);max-width:680px}
+.install-badge{padding:11px 16px;border-radius:16px 16px 4px 16px;background:#a8d5b51c;color:#a8d5b5;font-weight:800;font-size:12px;white-space:nowrap}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.value{padding:22px;border-radius:20px;background:var(--md-sys-color-surface-container-low)}
+.value b{display:block;font-size:15px;margin-bottom:7px}
+.value span{color:var(--md-sys-color-on-surface-variant);font-size:14px}
+.firmware{display:grid;grid-template-columns:.7fr 1.3fr;gap:48px;align-items:start}
+.firmware-copy{color:var(--md-sys-color-on-surface-variant);font-size:16px}
+.firmware-note{padding:22px 24px;border-radius:24px 24px 24px 6px;border:1px solid #454653;background:var(--md-sys-color-surface-container)}
+.firmware-note strong{display:block;color:var(--md-sys-color-secondary);margin-bottom:8px}
+.firmware-note p{margin:0;color:var(--md-sys-color-on-surface-variant);font-size:14px}
+.final-cta{margin:40px auto 90px;padding:42px;border-radius:32px 32px 8px 32px;background:linear-gradient(115deg,#2a3047,#202b38);border:1px solid #bec6ff55;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.final-cta h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.05em;margin:0 0 8px}
+.final-cta p{color:var(--md-sys-color-on-surface-variant);margin:0}
+.footer{padding:28px 0 38px;border-top:1px solid #45465366;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#a4a6b4;font-size:13px}
+.footer a{color:var(--md-sys-color-secondary)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:66px 0 72px;gap:20px}.hero-art{min-height:420px}.firmware{grid-template-columns:1fr;gap:18px}.values{grid-template-columns:1fr}.navlinks{gap:16px}.navlinks a:nth-child(2){display:none}}
+@media(max-width:620px){.wrap{width:min(100% - 32px,1160px)}.nav{height:66px}.navlinks{display:none}.nav-cta{min-height:42px;padding:0 15px}.hero{padding-top:58px}.hero-art{min-height:350px}.orbit{width:280px;height:280px}.screen{min-height:285px}.preview{padding:10px}.float-chip{right:0;top:25px}.desktop-grid{grid-template-columns:1fr}.desktop-card{min-height:270px}.install-panel{grid-template-columns:1fr}.final-cta{align-items:flex-start;flex-direction:column;padding:28px;margin-bottom:60px}.section{padding:62px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header class="wrap nav"><a class="brand" href="#"><span class="mark">C</span><span>corline<span style="color:#9c8cff">.</span></span></a><nav class="navlinks"><a href="#features">Experience</a><a href="#firmware">Compatibility</a><a href="https://github.com/beluuwuleo1/corline-os">GitHub ↗</a></nav></header>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Corline OS home"><span class="brand-mark">C</span><span>corline<span class="brand-dot">.</span></span></a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#desktops">Desktops</a><a href="#design">Design</a><a href="#compatibility">Compatibility</a><a href="https://github.com/beluuwuleo1/corline-os">Source ↗</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/beluuwuleo1/corline-os/releases">Explore builds <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
 <main>
-<section class="wrap hero"><div><div class="eyebrow">A new desktop experience</div><h1>Computing,<br><span class="gradient">in flow.</span></h1><p class="lead">Meet Corline OS: a Debian-based desktop built around thoughtful motion, a clean workspace, and the freedom to make your computer yours.</p><div class="actions"><a class="btn primary" href="https://github.com/beluuwuleo1/corline-os/releases/latest">Explore releases <span>↗</span></a><a class="btn" href="https://github.com/beluuwuleo1/corline-os">View source <span>↗</span></a></div><p class="note">Early development · No stable release yet</p></div>
-<div class="visual" aria-label="Stylized Corline desktop preview"><div class="windowbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="desktop"><div style="font-size:11px;letter-spacing:.15em;color:#d7d4ff">CORLINE OS</div><div class="widget"><small>YOUR WORKSPACE</small><strong>Stay in flow.</strong><small>Everything in its place.</small></div><div class="dock"><i class="app"></i><i class="app"></i><i class="app"></i><i class="app"></i></div></div></div>
-</section>
-<section id="features" class="wrap section"><div class="eyebrow">Designed around you</div><h2>Calm by design. Capable by nature.</h2><p class="sub">A familiar foundation with room for a more expressive desktop. Choose the workflow that feels right, without giving up the tools you rely on.</p><div class="grid">
-<article class="card"><div class="icon">✦</div><h3>KDE Plasma</h3><p>A highly customized Plasma desktop with a cohesive Corline visual identity and smooth everyday workflows.</p></article>
-<article class="card"><div class="icon">◈</div><h3>Niri + Noctalia</h3><p>An optional scrollable-tiling workflow, paired with Noctalia Shell and thoughtful defaults.</p></article>
-<article class="card"><div class="icon">⬡</div><h3>Debian foundation</h3><p>A dependable Debian base, transparent project direction, and an open development process.</p></article>
-</div></section>
-<section id="firmware" class="wrap section"><div class="eyebrow">Made for more PCs</div><h2>Old firmware. New life.</h2><p class="sub">The amd64 installer is being configured for both classic Legacy BIOS boot and modern UEFI boot. Actual hardware compatibility will be confirmed by automated boot tests before a release is called ready.</p></section>
-<section class="wrap download"><div class="downloadrow"><div><span class="pill">IN DEVELOPMENT</span><h2 style="margin:13px 0 5px">Your next desktop starts here.</h2><p class="sub" style="margin:0">Follow the build, inspect the source, and catch the first installable release.</p></div><a class="btn primary" href="https://github.com/beluuwuleo1/corline-os/releases">View GitHub releases ↗</a></div></section>
+  <section class="wrap hero">
+    <div>
+      <div class="kicker">A different kind of desktop</div>
+      <h1>Make room<br>for your <em>flow.</em></h1>
+      <p class="hero-copy">Corline OS brings a thoughtful Debian foundation together with expressive design and two distinct ways to work. Your desktop should feel like yours.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://github.com/beluuwuleo1/corline-os/releases">Explore development builds <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="#desktops">Meet the desktops</a>
+      </div>
+      <div class="status"><span class="status-dot"></span>Early development · Experimental images only</div>
+    </div>
+    <div class="hero-art" aria-label="Illustrative Corline desktop concept">
+      <div class="orbit"></div>
+      <div class="float-chip">Two desktops. One system.</div>
+      <div class="preview">
+        <div class="preview-top"><i></i><i></i><i></i><span style="margin-left:auto">CORLINE WORKSPACE</span></div>
+        <div class="screen">
+          <div class="screen-label">CORLINE OS / ASTER</div>
+          <div class="time">09:41</div>
+          <div class="date">A clear space to think.</div>
+          <div class="mini-card"><small>YOUR WORKSPACE</small><strong>Stay in flow.</strong><small>Everything in its place.</small></div>
+          <div class="mini-dock"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="desktops" class="wrap section">
+    <div class="section-head">
+      <div class="kicker">One install, two workflows</div>
+      <h2>Pick your kind of flow.</h2>
+      <p class="section-intro">Corline includes both desktop sessions. Use the familiar flexibility of KDE Plasma or the focused, scrollable workspace of Niri with Noctalia Shell. Switch at the login screen whenever you want.</p>
+    </div>
+    <div class="desktop-grid">
+      <article class="desktop-card">
+        <div class="card-top"><div class="card-symbol">▦</div><span class="tag">PRIMARY DESKTOP</span></div>
+        <h3>KDE Plasma</h3>
+        <p>A full-featured desktop with Corline Expressive colors, a coordinated Plasma theme, and the familiar KDE ecosystem.</p>
+        <a class="card-link" href="https://kde.org/plasma-desktop/">About KDE Plasma <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="desktop-card">
+        <div class="card-top"><div class="card-symbol">◫</div><span class="tag">ALTERNATIVE SESSION</span></div>
+        <h3>Niri + Noctalia</h3>
+        <p>A scrollable-tiling Wayland workflow, paired with Noctalia's panel, launcher, notifications, and control center.</p>
+        <a class="card-link" href="https://noctalia.dev/">About Noctalia <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+    <div class="install-panel">
+      <div><h3>Both are installed together.</h3><p>There is no separate desktop download. Install Corline once, then choose <strong>Plasma (Wayland)</strong> or <strong>Corline Niri</strong> from the session menu on the sign-in screen.</p></div>
+      <span class="install-badge">ONE INSTALL · TWO SESSIONS</span>
+    </div>
+  </section>
+
+  <section id="design" class="wrap section">
+    <div class="section-head">
+      <div class="kicker">Material 3 Expressive inspired</div>
+      <h2>Expressive with a reason.</h2>
+      <p class="section-intro">Color, shape, typography, containment, and motion are used to make important things easier to notice—not to decorate every pixel.</p>
+    </div>
+    <div class="values">
+      <div class="value"><b>Semantic color</b><span>Primary, secondary, tertiary, and surface roles keep the interface coherent.</span></div>
+      <div class="value"><b>Purposeful shape</b><span>Distinctive shapes highlight key actions while dense information stays calm.</span></div>
+      <div class="value"><b>Natural interaction</b><span>Motion supports state changes and spatial relationships, with reduced-motion support.</span></div>
+    </div>
+  </section>
+
+  <section id="compatibility" class="wrap section firmware">
+    <div>
+      <div class="kicker">Built on Debian</div>
+      <h2>Made for real PCs.</h2>
+    </div>
+    <div>
+      <p class="firmware-copy">Corline targets 64-bit PCs and is being configured for both Legacy BIOS and UEFI boot. The build pipeline checks the ISO, boots it in a virtual machine, and exercises the Calamares installer before a development image can be published.</p>
+      <div class="firmware-note"><strong>Development status</strong><p>Physical hardware compatibility and a complete install on both firmware types still need hands-on validation. No image is described as stable until those checks are complete.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap final-cta">
+    <div><h2>Curious about Corline?</h2><p>Follow development, inspect the source, and see the latest build status.</p></div>
+    <a class="button primary" href="https://github.com/beluuwuleo1/corline-os">Open the project <span aria-hidden="true">↗</span></a>
+  </section>
 </main>
-<footer class="wrap footer"><span>© Corline OS contributors · Open source project</span><span><a class="mutedlink" href="https://github.com/selvara-os/selvara">Upstream inspiration & credits</a> · <a class="mutedlink" href="https://github.com/beluuwuleo1/corline-os">GitHub</a></span></footer>
-</body></html>
+<footer class="wrap footer">
+  <span>© Corline OS contributors · Debian-based open project</span>
+  <span><a href="https://github.com/selvara-os/selvara">Upstream credit</a> · <a href="https://github.com/beluuwuleo1/corline-os">GitHub</a></span>
+</footer>
+</body>
+</html>
