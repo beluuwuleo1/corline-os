@@ -19,6 +19,18 @@ touch "$BINARY_CONFIG"
 grep -q '^LB_BOOTLOADER_BIOS=' "$BINARY_CONFIG" || echo 'LB_BOOTLOADER_BIOS="syslinux"' >> "$BINARY_CONFIG"
 grep -q '^LB_BOOTLOADER_EFI=' "$BINARY_CONFIG" || echo 'LB_BOOTLOADER_EFI="grub-efi"' >> "$BINARY_CONFIG"
 
+# The upstream artwork package links its generated KDE colour scheme.
+# Use DISTRO_ID (the actual generated filename prefix), not DISTRO_NAME:
+# the latter contains spaces ("Corline OS") and breaks debhelper's two-field
+# .links syntax when the branding templates are rendered.
+ARTWORK_LINKS="$UPSTREAM/packages/distro-artwork/debian/@DISTRO_ID@-artwork.links"
+if [[ -f "$ARTWORK_LINKS" ]]; then
+  sed -i 's|usr/share/color-schemes/@DISTRO_NAME@Dark.colors|usr/share/color-schemes/@DISTRO_ID@Dark.colors|' "$ARTWORK_LINKS"
+else
+  echo "Expected artwork links template not found: $ARTWORK_LINKS" >&2
+  exit 1
+fi
+
 # Trusted, repository-scoped signing keys. Never use trusted=yes.
 curl -fsSL https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/Debian_13/Release.key \
   | gpg --dearmor --yes -o "$ARCHIVES/corline-niri.key.chroot"
