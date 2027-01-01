@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Apply Corline's desktop layer to the pinned SelvaraOS build tree.
+# This is intentionally idempotent: Actions may re-run the preparation step.
+set -euo pipefail
+
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+UPSTREAM="${1:?usage: prepare-upstream.sh /path/to/selvara-checkout}"
+ARCHIVES="$UPSTREAM/build/live-build/config/archives"
+PACKAGES="$UPSTREAM/build/live-build/config/package-lists/@DISTRO_ID@.list.chroot"
+INCLUDES="$UPSTREAM/build/live-build/config/includes.chroot"
+
+mkdir -p "$ARCHIVES" "$INCLUDES/usr/share/wayland-sessions" "$INCLUDES/etc/skel/.config/niri"
+
+# Trusted, repository-scoped signing keys. Never use trusted=yes.
+curl -fsSL https://download.opensuse.org/repositories/home:duxlabs-dev:dux-repo/Debian_13/Release.key \
+  | gpg --dearmor --yes -o "$ARCHIVES/corline-niri.gpg.chroot"
+
+curl -fsSL https://pkg.noctalia.dev/deb/nickh-archive-keyring.deb \
+  -o "$RUNNER_TEMP/noctalia-keyring.deb"
+mkdir -p "$RUNNER_TEMP/noctalia-keyring"
+dpkg-deb -x "$RUNNER_TEMP/noctalia-keyring.deb" "$RUNNER_TEMP/noctalia-keyring"
+NOCTALIA_KEY="$(find "$RUNNER_TEMP/noctalia-keyring/usr/share/keyrings" -type f \( -name '*.gpg' -o -name '*.asc' \) -print -quit)"
+test -n "$NOCTALIA_KEY"
+install -m 0644 "$NOCTALIA_KEY" "$ARCHIVES/corline-noctalia.gpg.chroot"
+
+cat > "$ARCHIVES/corline-niri.list.chroot" <<'EOF'
+deb [signed-by=/usr/share/keyrings/corline-niri.gpg] https://download.opensuse.org/repositories/home:/duxlabs-dev:/dux-repo/Debian_13/ /
+EOF
+cat > "$ARCHIVES/corline-noctalia.list.chroot" <<'EOF'
+deb [signed-by=/usr/share/keyrings/corline-noctalia.gpg] https://pkg.noctalia.dev/deb trixie main
+EOF
+cat > "$ARCHIVES/corline-backports.list.chroot" <<'EOF'
+deb http://deb.debian.org/debian trixie-backports main
+EOF
+
+# Include both desktops and the runtime tools needed by the Niri session.
+# Calamares is already part of the upstream live image package list.
+if ! grep -q '^# Corline dual-desktop layer' "$PACKAGES"; then
+  cat >> "$PACKAGES" <<'EOF'
+
+# Corline dual-desktop layer: KDE Plasma remains the primary desktop;
+# Niri + Noctalia is an alternative Wayland session selected at login.
+niri
+noctalia
+quickshell
+fuzzel
+foot
+xwayland
+xdg-desktop-portal-gnome
+xdg-desktop-portal-gtk
+wl-clipboard
+swayidle
+brightnessctl
+playerctl
+grim
+slurp
+mako-notifier
+EOF
+  # marker keeps the operation idempotent
+  sed -i '/^# Corline dual-desktop layer/i\# Corline dual-desktop layer' "$PACKAGES"
+fi
+
+install -m 0644 "$ROOT/niri/config.kdl" "$INCLUDES/etc/skel/.config/niri/config.kdl"
+install -m 0644 "$ROOT/sessions/corline-niri.desktop" "$INCLUDES/usr/share/wayland-sessions/corline-niri.desktop"
+
+# Make sure the installer remains present in the live environment.
+grep -qx 'calamares' "$PACKAGES"
+grep -qx '@DISTRO_ID@-installer' "$PACKAGES"
+
+echo "Corline desktop overlay applied."

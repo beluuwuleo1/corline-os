@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Corline Niri
+Comment=Scrollable tiling desktop with Noctalia Shell
+Exec=niri-session
+TryExec=niri-session
+Type=Application
+DesktopNames=niri
