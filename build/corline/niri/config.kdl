@@ -1,5 +1,6 @@
 // Corline OS — Niri session defaults.
 // Noctalia provides the panel, dock, launcher, notifications and control center.
+// Its Corline-Expressive palette is installed in ~/.config/noctalia/palettes/.
 input {
     keyboard {
         xkb {}
@@ -23,8 +24,8 @@ layout {
     default-column-width { proportion 0.5; }
     focus-ring {
         width 2
-        active-color "#9AA9FF"
-        inactive-color "#343746"
+        active-color "#BEC6FF"
+        inactive-color "#454653"
     }
     border {
         off
@@ -33,9 +34,9 @@ layout {
 
 prefer-no-csd
 
-// Rounded windows and a softly blurred desktop layer.
+// Restrained rounded geometry; keep window content readable and uncluttered.
 window-rule {
-    geometry-corner-radius 18
+    geometry-corner-radius 16
     clip-to-geometry true
 }
 layer-rule {
